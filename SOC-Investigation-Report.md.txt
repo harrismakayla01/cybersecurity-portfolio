@@ -1,0 +1,44 @@
+# SOC Home Lab — Week 1 Investigation Report
+
+## 1. Project Overview
+**Objective:** Build a Windows endpoint monitoring lab and investigate system and authentication events.
+
+## 2. Lab Environment
+- Operating System: Windows [version 11]
+- RAM: 8 GB
+- Monitoring Tool: Microsoft Sysmon
+- Investigation Tool: Windows Event Viewer
+- Analysis Tool: PowerShell
+
+## 3. Activities Performed
+- Installed and verified Sysmon.
+- Enabled Windows logon auditing.
+- Generated harmless process creation events.
+- Reviewed Windows Security and Sysmon logs.
+
+## 4. Findings
+
+### Process Investigation
+- Event ID: 1
+- Application: Notepad.exe
+- Parent process: C:\Windows\...\pwershell.exe
+- User: PCTooDope\Funky
+- Timestamp: 2026-12-11 00:11:22.949
+
+## 5. Security Analysis
+The event indicates that the notepad application was opened. The activity is expected as this is a normal application a user would utilize on their device. Additional information that would be used are previous logs to verify if this is normal behavior  for this user's account and if they regularly utilize the notepad application. 
+
+## 6. Recommendations
+- Investigate unfamiliar processes and parent-child process relationships.
+- Review authentication activity regularly.
+- Escalate suspicious patterns for further investigation.
+
+## 7. Skills Demonstrated
+- Windows event log analysis
+- Endpoint monitoring
+- Sysmon installation and configuration
+- Basic security incident documentation
+
+## 8. Lessons Learned
+Executing the basic applications and reviewing the details of the logs worked. Getting the unsuccessful logon event Id to populate was challenging. 
+Next I would investigate more events and try to get the log failure event to populate and see if I recognize any odd patterns.
